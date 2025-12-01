@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Station | Streetwear & Essentials</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #0f0f0f;       /* Dark Background */
+            --secondary: #1a1a1a;     /* Card Background */
+            --accent: #8A2BE2;        /* Electric Purple for "Vibe" */
+            --text: #ffffff;
+            --text-muted: #b3b3b3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(15, 15, 15, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover { color: var(--accent); transition: 0.3s; }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1523396870176-16f084361ac2?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background-color: #6a1bb5; transform: scale(1.05); }
+
+        /* Categories */
+        .categories {
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+            opacity: 0.7;
+        }
+
+        .category-card:hover img { transform: scale(1.1); opacity: 0.4; }
+
+        .cat-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px black;
+            pointer-events: none;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 50px 5%;
+            background-color: var(--secondary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--primary);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2); }
+
+        .product-img {
+            height: 250px;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title { font-size: 1.1rem; margin-bottom: 5px; }
+        .product-price { color: var(--accent); font-weight: bold; font-size: 1.2rem; margin-bottom: 15px; display: block; }
+        .add-btn { width: 100%; padding: 10px; background-color: transparent; border: 1px solid var(--accent); color: var(--text); cursor: pointer; transition: 0.3s; }
+        .add-btn:hover { background-color: var(--accent); }
+
+        /* Footer */
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            background-color: #000;
+            color: var(--text-muted);
+            margin-top: 50px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Vibe <span>Station</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#categories">Collections</a>
+            <a href="#products">Shop</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="cart-icon" onclick="alert('Cart feature coming soon!')">
+            🛒 <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>Define Your Aura</h1>
+        <p>Premium Oversized Tees, Hoodies & Streetwear Essentials.</p>
+        <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Shop The Drop</button>
+    </header>
+
+    <section class="categories" id="categories">
+        <h2 class="section-title">The Collection</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1556906781-9a412961d289?q=80&w=600&auto=format&fit=crop" alt="Hoodies">
+                <div class="cat-text">HOODIES</div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=600&auto=format&fit=crop" alt="Oversized Tees">
+                <div class="cat-text">OVERSIZED TEES</div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=600&auto=format&fit=crop" alt="Pants">
+                <div class="cat-text">PANTS</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://placehold.co/400x400/1a1a1a/FFF?text=VS+Hoodie+Black" alt="Black Hoodie">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Midnight Vibe Hoodie</h3>
+                    <span class="product-price">$59.99</span>
+                    <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://placehold.co/400x400/1a1a1a/FFF?text=Acid+Wash+Tee" alt="Acid Wash Tee">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Acid Wash Oversized Tee</h3>
+                    <span class="product-price">$34.99</span>
+                    <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://placehold.co/400x400/1a1a1a/FFF?text=Cargo+Pants" alt="Cargo Pants">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Utility Cargo Pants</h3>
+                    <span class="product-price">$65.00</span>
+                    <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://placehold.co/400x400/1a1a1a/FFF?text=Graphic+Tee" alt="Graphic Tee">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Cyber Graphic Tee</h3>
+                    <span class="product-price">$39.99</span>
+                    <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h3>VIBE STATION</h3>
+        <p>123 Streetwear Ave, Fashion City</p>
+        <p>Follow us on Instagram @VibeStation</p>
+        <br>
+        <p>&copy; 2024 Vibe Station. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT FUNCTIONALITY ---
+
+        let cartCount = 0;
+        const cartBadge = document.getElementById('cart-count');
+
+        function addToCart() {
+            cartCount++;
+            cartBadge.innerText = cartCount;
+            
+            // Simple animation feedback
+            cartBadge.style.transform = "scale(1.5)";
+            setTimeout(() => {
+                cartBadge.style.transform = "scale(1)";
+            }, 200);
+
+            // Optional: Alert the user
+            // alert("Item added to cart!"); 
+        }
+    </script>
+</body>
+</html>
